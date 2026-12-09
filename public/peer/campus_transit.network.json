@@ -1,0 +1,23 @@
+{
+  "metadata": {
+    "description": "Peer transit guidance network loaded across manifest boundary with strict sly_data filtering."
+  },
+  "tools": [
+    {
+      "name": "transit_router",
+      "function": {
+        "description": "Plans campus shuttle and metro connections without receiving caller private credentials."
+      },
+      "instructions": "Provide concise shuttle/metro route options using only explicitly permitted sly_data fields.",
+      "tools": ["route_lookup"]
+    },
+    {
+      "name": "route_lookup",
+      "function": {
+        "description": "Looks up verified metro and campus shuttle intervals."
+      },
+      "instructions": "Return verified shuttle timings.",
+      "tools": []
+    }
+  ]
+}

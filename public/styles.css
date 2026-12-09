@@ -1,0 +1,47 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f5f7fb, #0d1117);
+  --surface: light-dark(#ffffff, #161b22);
+  --surface-alt: light-dark(#eef2f8, #1e2631);
+  --border: light-dark(#d4dce8, #30363d);
+  --text: light-dark(#151c24, #e6edf3);
+  --muted: light-dark(#526071, #8b949e);
+  --accent: light-dark(#0b57d0, #58a6ff);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117; --surface: #161b22; --surface-alt: #1e2631;
+    --border: #30363d; --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
+.topbar {
+  background: var(--surface); border-bottom: 1px solid var(--border); padding: 1rem 1.5rem;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+}
+.pill { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--accent); }
+.topbar h1 { margin: 0.2rem 0 0; font-size: 1.35rem; }
+.links { display: flex; gap: 0.85rem; }
+.links a { color: var(--accent); font-size: 0.9rem; }
+.wrap { max-width: 1320px; margin: 1.25rem auto; padding: 0 1.25rem; }
+.grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 1.25rem; }
+@media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; }
+.stack { display: flex; flex-direction: column; gap: 0.55rem; margin: 0.75rem 0; }
+.preset-row, .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+button {
+  font: inherit; padding: 0.5rem 0.85rem; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); cursor: pointer;
+}
+.btn-primary { background: var(--accent); color: #08121e; border-color: var(--accent); font-weight: 700; }
+input {
+  font: inherit; font-size: max(1rem, 1em); padding: 0.5rem 0.65rem;
+  background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px;
+}
+.box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; margin: 0.75rem 0; }
+.trace-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.86rem; }
+.trace-list li { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 6px; padding: 0.5rem 0.65rem; }
+dialog { max-width: 520px; width: 92vw; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 1rem; }
+dialog:modal { overscroll-behavior: contain; }
+dialog::backdrop { overflow: hidden; overscroll-behavior: contain; background: rgba(0, 0, 0, 0.55); }

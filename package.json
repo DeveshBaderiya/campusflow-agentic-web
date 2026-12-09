@@ -1,0 +1,11 @@
+{
+  "name": "campusflow-agentic-web",
+  "version": "1.0.0",
+  "description": "Open Agentic Web MVP 0.3 conforming website & browser runtime (Cognizant Challenge)",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "license": "MIT"
+}

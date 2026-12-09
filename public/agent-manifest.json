@@ -1,0 +1,22 @@
+{
+  "version": "0.3",
+  "site_name": "CampusFlow Open Agentic Web",
+  "description": "Open Agentic Web MVP 0.3 compliant student research & campus services agent network",
+  "default_router": {
+    "mode": "site_default",
+    "supports_byok": true,
+    "compatible_protocols": ["openai_chat_completions", "gemini_interactions"]
+  },
+  "peer_policy": {
+    "require_explicit_consent": true,
+    "allowed_peer_origins": ["self", "http://127.0.0.1:8769", "http://localhost:8769"]
+  },
+  "networks": [
+    {
+      "name": "campus_concierge",
+      "front_man": "concierge_front",
+      "hocon": "./campus_concierge.network.json",
+      "description": "Routes campus schedule, study-room booking (site action), and peer transit queries."
+    }
+  ]
+}

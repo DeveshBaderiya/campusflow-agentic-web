@@ -1,0 +1,12 @@
+{
+  "version": "0.3",
+  "site_name": "MetroLink Peer Agent Site",
+  "networks": [
+    {
+      "name": "campus_transit",
+      "front_man": "transit_router",
+      "hocon": "./campus_transit.network.json",
+      "description": "Peer agent network providing shuttle & metro route guidance."
+    }
+  ]
+}

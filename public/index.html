@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>CampusFlow — Open Agentic Web MVP 0.3</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <span class="pill">Open Agentic Web MVP 0.3 · Neuro SAN Portable Network</span>
+      <h1>CampusFlow Agentic Web</h1>
+    </div>
+    <div class="links">
+      <a href="/agent-manifest.json" target="_blank">agent-manifest.json</a>
+      <a href="/campus_concierge.network.json" target="_blank">network.json</a>
+      <a href="/links.json" target="_blank">links.json</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="grid">
+      <article class="card" aria-labelledby="chat-heading">
+        <h2 id="chat-heading">Interact with Browser Agent Network</h2>
+        <div class="preset-row">
+          <button type="button" data-q="What are the AI lab hours and shuttle schedule to Sitabuldi Metro?">Lab Hours + Peer Transit</button>
+          <button type="button" data-q="Book a study room slot for our hackathon team">Reserve Room (Site Action)</button>
+        </div>
+        <form id="prompt-form" class="stack">
+          <label for="prompt-input">Ask CampusFlow Concierge</label>
+          <input id="prompt-input" type="text" required value="What are the AI lab hours and shuttle schedule?">
+          <button type="submit" class="btn-primary">Run In-Browser Runtime</button>
+        </form>
+        <div id="answer-box" class="box">Ready. Runtime executes strictly inside your browser with consent gates.</div>
+        <h3>Observable Execution Trace &amp; Private-Context Isolation</h3>
+        <ul id="trace-list" class="trace-list"></ul>
+      </article>
+
+      <aside class="card" aria-labelledby="byok-heading">
+        <h2 id="byok-heading">Pluggable Inference (BYOK) &amp; Private Context</h2>
+        <p class="muted">Keys remain in browser <code>localStorage</code> and are never sent to manifests or peer sites.</p>
+        <form id="byok-form" class="stack">
+          <label for="byok-endpoint">LLM Router Base URL (optional)</label>
+          <input id="byok-endpoint" type="url" placeholder="https://api.openai.com/v1">
+          <label for="byok-model">Model</label>
+          <input id="byok-model" type="text" value="gemini-4-hydrogen">
+          <label for="byok-key">API Key (caller-origin only)</label>
+          <input id="byok-key" type="password" autocomplete="off" placeholder="Optional — leave blank for site default">
+          <div class="btn-row">
+            <button type="submit">Save BYOK</button>
+            <button type="button" id="byok-clear">Delete Stored Key</button>
+          </div>
+        </form>
+      </aside>
+    </section>
+  </main>
+
+  <dialog id="consent-dialog" closedby="none" aria-labelledby="consent-title">
+    <h1 id="consent-title">Confirm Action / Origin Access</h1>
+    <p id="consent-body"></p>
+    <form method="dialog" class="btn-row">
+      <button type="submit" value="deny" autofocus>Deny</button>
+      <button type="submit" value="allow" class="btn-primary">Approve</button>
+    </form>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

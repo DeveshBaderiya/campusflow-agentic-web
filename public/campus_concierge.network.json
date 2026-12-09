@@ -1,0 +1,38 @@
+{
+  "metadata": {
+    "description": "CampusFlow Concierge Multi-Agent Network (Neuro SAN Portable Data Profile)",
+    "version": "1.0.0",
+    "execution_limits": {
+      "max_depth": 4,
+      "max_invocations": 10
+    },
+    "sly_data_policy": {
+      "default": "deny",
+      "allow_to_peer": {
+        "transit": ["preferred_line"]
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "concierge_front",
+      "function": {
+        "description": "Front agent coordinating academic desk lookup, room reservation site action, and peer transit."
+      },
+      "instructions": "Delegate academic or library queries to academic_advisor, room bookings to reserve_study_slot site action, and commute questions to transit peer network.",
+      "tools": [
+        "academic_advisor",
+        "transit",
+        "site_action:reserve_study_slot"
+      ]
+    },
+    {
+      "name": "academic_advisor",
+      "function": {
+        "description": "Answers lab hours, hackathon desk schedules, and exam prep room availability from grounded campus data."
+      },
+      "instructions": "Respond concisely with verified campus hours and lab availability.",
+      "tools": []
+    }
+  ]
+}

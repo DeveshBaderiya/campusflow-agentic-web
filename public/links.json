@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "campus_concierge": {
+      "transit": "./peer/agent-manifest.json#campus_transit"
+    }
+  }
+}
