@@ -9,7 +9,7 @@
   },
   "peer_policy": {
     "require_explicit_consent": true,
-    "allowed_peer_origins": ["self", "http://127.0.0.1:8769", "http://localhost:8769"]
+    "allowed_peer_origins": ["self", "https://deveshbaderiya.github.io", "http://127.0.0.1:8769", "http://localhost:8769"]
   },
   "networks": [
     {

@@ -1,4 +1,4 @@
-import { AgenticWebRuntime } from "/runtime.js";
+import { AgenticWebRuntime } from "./runtime.js";
 
 const STORAGE_KEY = "campusflow_byok_profile";
 const el = (id) => document.getElementById(id);
@@ -48,9 +48,9 @@ const runtime = new AgenticWebRuntime({
 
 async function executeQuery(prompt) {
   const res = await runtime.runQuery({
-    manifestUrl: "/agent-manifest.json",
+    manifestUrl: "./agent-manifest.json",
     networkName: "campus_concierge",
-    linksUrl: "/links.json",
+    linksUrl: "./links.json",
     baseOrigin: window.location.origin,
     userPrompt: prompt,
     slyData: {
